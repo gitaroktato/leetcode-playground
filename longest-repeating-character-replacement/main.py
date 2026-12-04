@@ -10,23 +10,23 @@ from operator import itemgetter
 class CharacterSet:
     def __init__(self):
         self.charsdict: dict[str, int] = {}
+        self.chars = 0
 
     def append(self, char: str):
         self.charsdict[char] = self.charsdict.get(char, 0) + 1
+        self.chars += 1
 
     def remove(self, char: str):
         if char in self.charsdict:
             self.charsdict[char] = self.charsdict[char] - 1
             if self.charsdict[char] == 0:
                 del self.charsdict[char]
+        self.chars -= 1
 
     def other_occurences(self, max_key: str):
-        return sum(
-            map(
-                itemgetter(1), filter(lambda e: e[0] != max_key, self.charsdict.items())
-            )
-        )
+        return self.chars - self.charsdict.get(max_key, 0)
 
+    # Optimization: administer with append
     def mostly_occured(self) -> tuple:
         max_key = max(self.charsdict, key=self.charsdict.get)  # # pyright: ignore
         return (max_key, self.charsdict[max_key])
